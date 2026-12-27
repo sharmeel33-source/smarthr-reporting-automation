@@ -92,13 +92,19 @@ def download(page, button: str, nth: int = 0) -> bytes:
     return Path(info.value.path()).read_bytes()
 
 
+def sidebar_sample(page):
+    return page.locator("[data-testid=stSidebar]").get_by_role("button", name="Try with sample data")
+
+
 def body(page) -> str:
     return page.locator("[data-testid=stMain]").inner_text()
 
 
 def test_welcome_and_privacy_warning(page):
     page.get_by_text("Monthly HR reporting").first.wait_for()
-    page.get_by_role("button", name="Try with sample data").wait_for()
+    sidebar_sample(page).wait_for()
+    page.locator("[data-testid=stMain] [data-testid=stImage] img").wait_for()
+    assert page.get_by_role("link", name="View on GitHub").get_attribute("href").endswith("smarthr-reporting-automation")
     assert "Do not upload real employee data" in page.locator("[data-testid=stSidebar]").inner_text()
     shot(page, "1_welcome")
 
@@ -154,12 +160,12 @@ def test_wrong_file_shows_a_friendly_message(page, tmp_path):
 
 def test_sample_button_with_real_public_data(page):
     page.reload()
-    page.get_by_role("button", name="Try with sample data").wait_for()
+    sidebar_sample(page).wait_for()
     settle(page)
     page.locator("[data-testid=stSidebar] [data-testid=stSelectbox]").click()
     page.get_by_role("option", name="Real public sample (REAL, OPM)").click()
     settle(page)
-    page.get_by_role("button", name="Try with sample data").click()
+    sidebar_sample(page).click()
     settle(page)
     open_module(page, "HR Dashboard")
     page.wait_for_selector(".js-plotly-plot")
@@ -171,3 +177,12 @@ def test_sample_button_with_real_public_data(page):
     assert "Not available in this file" in body(page)
     open_module(page, "Automated Reporting")
     assert download(page, "Summary (PDF)")[:4] == b"%PDF"
+
+
+def test_home_page_button_loads_the_sample(page):
+    page.reload()
+    settle(page)
+    page.locator("[data-testid=stMain]").get_by_role("button", name="Try with sample data").click()
+    settle(page)
+    assert "(SYNTHETIC) | File: clean_sample.xlsx" in body(page)
+    assert "426" in body(page)

@@ -49,6 +49,13 @@ def load(filename: str, content: bytes, origin: str = "Your upload") -> None:
         st.session_state["error"] = "Something in this file could not be processed. Compare it with the template."
 
 
+def load_sample() -> None:
+    """Load the sample chosen in the sidebar. Used by both "Try with sample data" buttons."""
+    sample = st.session_state.get("sample", next(iter(SAMPLES)))
+    st.session_state.pop("error", None)
+    load(SAMPLES[sample], (ROOT / "data" / "raw" / SAMPLES[sample]).read_bytes(), sample)
+
+
 with st.sidebar:
     st.title("SmartHR")
     st.caption("Monthly HR reporting")
@@ -59,10 +66,8 @@ with st.sidebar:
         st.session_state["upload_id"] = upload.file_id
         st.session_state.pop("error", None)
         load(upload.name, upload.getvalue())
-    sample = st.selectbox("Sample file", list(SAMPLES))
-    if st.button("Try with sample data", type="primary", width="stretch"):
-        st.session_state.pop("error", None)
-        load(SAMPLES[sample], (ROOT / "data" / "raw" / SAMPLES[sample]).read_bytes(), sample)
+    st.selectbox("Sample file", list(SAMPLES), key="sample")
+    st.button("Try with sample data", type="primary", width="stretch", on_click=load_sample)
     st.download_button("Download Excel template", (ROOT / "data" / "raw" / "template.xlsx").read_bytes(),
                        "smarthr_template.xlsx", width="stretch")
     data = st.session_state.get("data")
@@ -71,6 +76,6 @@ with st.sidebar:
 if "error" in st.session_state:
     st.error(st.session_state["error"])
 if not data:
-    views.welcome()
+    views.welcome(load_sample)
 else:
     views.show(page, data)

@@ -1,7 +1,9 @@
 """The screens of the Streamlit app. Calculations live in src/; this file only shows them."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -16,6 +18,8 @@ PAGES = ["HR Dashboard", "Employee Management", "Data Cleaning", "Attendance Ana
          "Automated Reporting", "Insights (rule-based)"]
 ACCENT, SECOND = "#0F4C5C", "#E36414"
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+REPO = "https://github.com/sharmeel33-source/smarthr-reporting-automation"
+PREVIEW = Path(__file__).resolve().parents[1] / "screenshots" / "dashboard_preview.png"
 
 
 def style() -> None:
@@ -27,15 +31,20 @@ def style() -> None:
     </style>""", unsafe_allow_html=True)
 
 
-def welcome() -> None:
+def welcome(try_sample: Callable[[], None]) -> None:
     st.title("Monthly HR reporting")
-    st.write("Upload your monthly HR file, or press **Try with sample data** in the sidebar.")
+    st.write("Turn a monthly HR spreadsheet into checked data, KPIs, charts and Excel and PDF reports.")
+    left, right, _ = st.columns([2, 1, 2])
+    left.button("Try with sample data", key="home_sample", type="primary", width="stretch", on_click=try_sample)
+    right.link_button("View on GitHub", REPO, width="stretch")
+    st.caption("Or upload your own file in the sidebar. This is a public demo: do not upload real employee data.")
     steps = st.columns(4)
     for column, (title, body) in zip(steps, [
             ("1. Upload", "Excel or CSV in the template layout."), ("2. Validate", "Problems are found and listed."),
             ("3. Review", "KPIs, departments and attendance."), ("4. Download", "Excel and PDF reports.")]):
         column.subheader(title)
         column.write(body)
+    st.image(str(PREVIEW), caption="Preview: the HR dashboard with the messy sample (SYNTHETIC data)", width=900)
 
 
 LABELS = {"month": "Month", "headcount": "Headcount", "department": "", "attrition_12m": "Attrition (12 months)",
