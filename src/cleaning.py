@@ -65,8 +65,13 @@ def clean_id(value) -> str:
     return "" if blank(value) else str(value).strip().upper()
 
 
+CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
 def text(value, default: str = "") -> str:
-    return default if blank(value) else " ".join(str(value).split())
+    if blank(value):
+        return default
+    return " ".join(CONTROL_CHARS.sub("", str(value)).split()) or default
 
 
 def label(value, default: str = "Unknown") -> str:

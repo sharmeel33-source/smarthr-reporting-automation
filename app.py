@@ -28,12 +28,12 @@ st.set_page_config(page_title="SmartHR reporting", page_icon=":bar_chart:", layo
 views.style()
 
 
-def load(filename: str, content: bytes) -> None:
+def load(filename: str, content: bytes, origin: str = "Your upload") -> None:
     """Read and clean a file into this browser session only. Nothing is saved or shared."""
     st.session_state.pop("data", None)
     try:
         kind, tables = read_tables(filename, content)
-        data = {"name": filename, "kind": kind}
+        data = {"name": filename, "kind": kind, "origin": origin}
         if kind == "company":
             result = cleaning.clean(tables)
             if result.tables["Employees"].empty:
@@ -62,7 +62,7 @@ with st.sidebar:
     sample = st.selectbox("Sample file", list(SAMPLES))
     if st.button("Try with sample data", type="primary", width="stretch"):
         st.session_state.pop("error", None)
-        load(SAMPLES[sample], (ROOT / "data" / "raw" / SAMPLES[sample]).read_bytes())
+        load(SAMPLES[sample], (ROOT / "data" / "raw" / SAMPLES[sample]).read_bytes(), sample)
     st.download_button("Download Excel template", (ROOT / "data" / "raw" / "template.xlsx").read_bytes(),
                        "smarthr_template.xlsx", width="stretch")
     data = st.session_state.get("data")

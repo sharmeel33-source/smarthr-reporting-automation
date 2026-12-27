@@ -19,8 +19,10 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 import insights
 import kpis
 import real_opm
+from cleaning import CONTROL_CHARS
 
 ACCENT = "0F4C5C"
+PDF_CELL_LIMIT = 300      # a longer value would not fit on a page
 
 
 # ----------------------------------------------------------------------- Excel
@@ -39,6 +41,8 @@ def add_sheet(book: Workbook, title: str, frame: pd.DataFrame, note: str = "") -
     for r, row in enumerate(frame.itertuples(index=False), head + 1):
         for c, value in enumerate(row, 1):
             missing = value is None or (not isinstance(value, str) and pd.isna(value))
+            if isinstance(value, str):
+                value = CONTROL_CHARS.sub("", value)[:32_767]     # what an Excel cell can hold
             cell = sheet.cell(r, c, None if missing else value)
             if isinstance(value, str):
                 cell.data_type = "s"       # "=HYPERLINK(...)" in an upload stays plain text
@@ -122,7 +126,7 @@ def opm_excel(tables: dict[str, pd.DataFrame]) -> bytes:
 def _table(data: list[list[str]], widths: list[int] | None = None) -> Table:
     styles = getSampleStyleSheet()["BodyText"].clone("cell", fontSize=8, leading=10)
     head = styles.clone("head", textColor=colors.white, fontName="Helvetica-Bold")
-    cells = [[Paragraph(escape(str(v)), head if i == 0 else styles) for v in row] for i, row in enumerate(data)]
+    cells = [[Paragraph(escape(str(v)[:PDF_CELL_LIMIT]), head if i == 0 else styles) for v in row] for i, row in enumerate(data)]
     table = Table(cells, colWidths=widths, repeatRows=1)
     table.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#" + ACCENT)),
                                ("GRID", (0, 0), (-1, -1), 0.3, colors.lightgrey), ("VALIGN", (0, 0), (-1, -1), "TOP")]))

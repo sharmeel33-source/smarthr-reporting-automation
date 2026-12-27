@@ -294,6 +294,8 @@ def add_sheet(book: Workbook, title: str, frame: pd.DataFrame, note: str = "") -
     for r, row in enumerate(frame.itertuples(index=False), head + 1):
         for c, value in enumerate(row, 1):
             missing = value is None or (not isinstance(value, str) and pd.isna(value))
+            if isinstance(value, str):
+                value = CONTROL_CHARS.sub("", value)[:32_767]     # what an Excel cell can hold
             cell = sheet.cell(r, c, None if missing else value)
             if isinstance(value, str):
                 cell.data_type = "s"       # "=HYPERLINK(...)" in an upload stays plain text

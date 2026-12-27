@@ -164,6 +164,7 @@ def test_sample_button_with_real_public_data(page):
     open_module(page, "HR Dashboard")
     page.wait_for_selector(".js-plotly-plot")
     assert "not a normal year" in body(page) and "4,890" in body(page)
+    assert "(REAL, OPM) | File: real_opm_sample.xlsx" in body(page)
     shot(page, "10_real_opm_dashboard")
     open_module(page, "HR KPI Engine")
     open_module(page, "Attendance Analytics")

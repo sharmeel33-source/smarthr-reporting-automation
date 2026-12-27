@@ -59,7 +59,7 @@ def cards(values: dict, keys: list[str]) -> None:
 
 
 def show(page: str, data: dict) -> None:
-    st.caption(f"File: {data['name']}")
+    st.caption(f"{data['origin']} | File: {data['name']}")
     if data["kind"] == "opm":
         _opm(page, data["tables"])
         return

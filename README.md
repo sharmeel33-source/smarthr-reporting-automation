@@ -97,4 +97,4 @@ Other scripts: `src\make_samples.py` rebuilds the sample files (needs internet f
 - Departments with very few people can show extreme rates.
 - The rule-based notes point at things to check; they do not explain causes.
 - The real sample has no names, IDs, departments, attendance or recruitment, so those modules say so.
-- The app has not been deployed to Streamlit Community Cloud yet.
+- The app has not been deployed to Streamlit Community Cloud yet ([deployment steps](documentation/DEPLOY.md)).

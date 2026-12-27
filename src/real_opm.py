@@ -53,6 +53,8 @@ def summary(tables: dict[str, pd.DataFrame]) -> dict:
 
 def by_month(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Separations per month, deferred resignations apart."""
+    if "Separations" not in tables:
+        return pd.DataFrame(columns=["month", "kind", "separations"])
     left = tables["Separations"]
     kind = left.drp_indicator.astype(str).str.upper().eq("Y").map({True: "Deferred resignation", False: "Other exit"})
     month = left.personnel_action_effective_date_yyyymm.astype(str)
@@ -81,6 +83,7 @@ def rows(info: dict) -> list[tuple[str, str]]:
             ("of which other exits", number(info["other"])),
             ("Separations / average of the two snapshots (whole period, not annual)", percent(info["rate_all"])),
             ("Excluding deferred resignations", percent(info["rate_excluding_deferred"])),
-            ("Average length of service (years)", f"{info['avg_tenure_years']:.1f}"),
+            ("Average length of service (years)",
+             missing if pd.isna(info["avg_tenure_years"]) else f"{info['avg_tenure_years']:.1f}"),
             ("Department attrition", missing), ("Attendance and leave", missing), ("Recruitment", missing),
             ("Retention rate", missing)]
