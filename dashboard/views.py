@@ -13,7 +13,7 @@ import kpis
 import real_opm
 
 PAGES = ["HR Dashboard", "Employee Management", "Data Cleaning", "Attendance Analytics", "HR KPI Engine",
-         "Automated Reporting", "AI Insights (rule-based)"]
+         "Automated Reporting", "Insights (rule-based)"]
 ACCENT, SECOND = "#0F4C5C", "#E36414"
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
@@ -74,7 +74,7 @@ def show(page: str, data: dict) -> None:
         st.info(f"{len(result.issues)} data problem(s) were found. See **Data Cleaning**.")
     {"HR Dashboard": _dashboard, "Employee Management": _employees, "Data Cleaning": _cleaning,
      "Attendance Analytics": _attendance, "HR KPI Engine": _engine, "Automated Reporting": _reporting,
-     "AI Insights (rule-based)": _insights}[page](db, result, as_of)
+     "Insights (rule-based)": _insights}[page](db, result, as_of)
 
 
 def _dashboard(db, result, as_of: date) -> None:

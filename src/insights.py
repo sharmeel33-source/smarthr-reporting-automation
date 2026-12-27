@@ -1,4 +1,4 @@
-"""Rule-based insights. No AI model and no paid service: every sentence comes from a rule below.
+"""Rule-based insights. No external or paid service: every sentence comes from a rule below.
 
 The text is kept apart from the verified KPI figures and is only as good as these rules.
 """
@@ -10,7 +10,7 @@ from statistics import mean, pstdev
 
 import kpis
 
-NOTICE = ("These notes are produced by fixed rules and simple statistics, not by an AI model. "
+NOTICE = ("These notes are produced by fixed rules and simple statistics. "
           "They point to things worth checking. They do not explain causes.")
 
 # rule settings

@@ -21,8 +21,8 @@ The value is blanked or the row removed, and it is listed. Nothing is guessed.
 **What did you do about privacy?**
 A warning on every screen, processing in memory, no shared cache, no logging of file contents. It still has no login, so it is a demo.
 
-**Is the AI Insights module AI?**
-No. It is rules: for example, a month more than two standard deviations from the previous eleven is called unusual. The app says so.
+**How are the insights produced?**
+By fixed rules, not a trained model: for example, a month more than two standard deviations from the previous eleven is called unusual. The app says so.
 
 **What security issue did you handle?**
 Spreadsheet formula injection: text from an upload is written to Excel as text.

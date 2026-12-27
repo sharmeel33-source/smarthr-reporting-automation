@@ -10,7 +10,7 @@
 "420 employees, attrition 23.7 percent over 12 months. Exits jumped in November. Customer Support has the highest absence."
 
 **1:30 - 1:55, KPI Engine and insights**
-"Each KPI has its definition. The notes on this page come from fixed rules, not an AI model."
+"Each KPI has its definition. The notes on this page come from fixed rules."
 
 **1:55 - 2:20, Automated Reporting**
 Download the PDF and Excel and open them.

@@ -139,8 +139,8 @@ def test_upload_messy_file_then_view_and_download(page):
     assert "Department report" in PdfReader(io.BytesIO(download(page, "PDF", 1))).pages[0].extract_text()
     assert "Employees" in load_workbook(io.BytesIO(download(page, "Excel", 1))).sheetnames
 
-    open_module(page, "AI Insights")
-    assert "not by an AI model" in body(page)
+    open_module(page, "Insights (rule-based)")
+    assert "produced by fixed rules" in body(page)
     shot(page, "8_insights")
 
 

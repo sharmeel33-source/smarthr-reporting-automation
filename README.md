@@ -3,7 +3,7 @@
 > **Data notice.** The template, clean sample and messy sample are **SYNTHETIC**. `real_opm_sample.xlsx` is **REAL** public data from the U.S. Office of Personnel Management. The app never mixes them.
 > **Do not upload real employee data to a public copy of this app.**
 
-Author: Mohammed Sharmeel
+Owner and maintainer: Mohammed Sharmeel
 
 ## Business problem
 An HR team builds the same monthly report by hand: clean the spreadsheet, count joiners and leavers, work out attrition and absence, format tables. This web app does that from one upload.
@@ -33,7 +33,7 @@ flowchart LR
 | Attendance Analytics | Absence rate, trend, leave utilisation, department comparison |
 | HR KPI Engine | 18 KPIs with definitions, for the company or one department |
 | Automated Reporting | Monthly report (PDF, Excel), department report, employee summary |
-| AI Insights (rule-based) | Unusual movements, KPI changes, summary and attention areas from fixed rules, **not an AI model**, kept apart from the verified figures |
+| Insights (rule-based) | Unusual movements, KPI changes, summary and attention areas from fixed rules, kept apart from the verified figures |
 
 A KPI that the file cannot support is shown as "Not available in this file", never as zero.
 
