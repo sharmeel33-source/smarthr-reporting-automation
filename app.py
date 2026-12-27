@@ -69,7 +69,7 @@ with st.sidebar:
     st.selectbox("Sample file", list(SAMPLES), key="sample")
     st.button("Try with sample data", type="primary", width="stretch", on_click=load_sample)
     st.download_button("Download Excel template", (ROOT / "data" / "raw" / "template.xlsx").read_bytes(),
-                       "smarthr_template.xlsx", width="stretch")
+                       "smarthr_template.xlsx", width="stretch", on_click="ignore")
     data = st.session_state.get("data")
     page = st.radio("Module", views.PAGES) if data else None
 

@@ -138,7 +138,7 @@ def _cleaning(db, result, as_of: date) -> None:
         st.subheader("Every problem, with its row number in your file")
         st.dataframe(issues, width="stretch", hide_index=True, height=320)
     st.download_button("Download cleaned data (Excel)", exports.cleaned_data(result.tables), "cleaned_data.xlsx",
-                       XLSX)
+                       XLSX, on_click="ignore")
 
 
 def _attendance(db, result, as_of: date) -> None:
@@ -177,16 +177,16 @@ def _reporting(db, result, as_of: date) -> None:
     a, b = st.columns(2)
     a.subheader("Monthly HR report")
     a.download_button("PDF", exports.monthly_pdf(db, as_of), f"hr_report_{stamp}.pdf", "application/pdf",
-                      key="monthly_pdf")
+                      key="monthly_pdf", on_click="ignore")
     a.download_button("Formatted Excel", exports.excel_report(db, result, as_of), f"hr_report_{stamp}.xlsx", XLSX,
-                      key="monthly_xlsx")
+                      key="monthly_xlsx", on_click="ignore")
     b.subheader("Department report")
     department = b.selectbox("Department", kpis.departments(db))
     b.download_button("PDF", exports.department_pdf(db, as_of, department), f"department_{stamp}.pdf",
-                      "application/pdf", key="department_pdf")
+                      "application/pdf", key="department_pdf", on_click="ignore")
     a.subheader("Employee summary")
     a.download_button("Excel", exports.employee_summary(result.tables["Employees"]), "employee_summary.xlsx", XLSX,
-                      key="employees_xlsx")
+                      key="employees_xlsx", on_click="ignore")
 
 
 def _insights(db, result, as_of: date) -> None:
@@ -237,8 +237,8 @@ def _opm(page: str, tables: dict) -> None:
         st.caption(f"Snapshots {info['first']} and {info['last']}. The rate uses the average of those two "
                    "snapshots, not of twelve month ends.")
     elif page == "Automated Reporting":
-        st.download_button("Summary (PDF)", exports.opm_pdf(tables), "opm_summary.pdf", "application/pdf")
-        st.download_button("Summary (Excel)", exports.opm_excel(tables), "opm_summary.xlsx", XLSX)
+        st.download_button("Summary (PDF)", exports.opm_pdf(tables), "opm_summary.pdf", "application/pdf", on_click="ignore")
+        st.download_button("Summary (Excel)", exports.opm_excel(tables), "opm_summary.xlsx", XLSX, on_click="ignore")
         st.caption(f"Department report and employee summary: {missing}")
     else:
         st.info(f"Rule-based insights need monthly, dated employee records: {missing}")
