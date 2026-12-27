@@ -11,6 +11,8 @@ Status: **deployed** at <https://smarthr-sharmeel.streamlit.app>. On 28 December
 6. Click **Deploy** and wait a few minutes.
 
 ## Check the live app after a change
+If a code change in `src/` or `dashboard/` does not show up, the server is still holding the old module. Open **Manage app** (lower right) and choose **Reboot app**.
+
 1. **Try with sample data** (clean sample): headcount 426, attrition 23.8%.
 2. Choose the REAL sample: headcount 4,890, deferred resignations 1,610.
 3. Upload `data/raw/messy_sample.xlsx`: 261 problems are listed.
