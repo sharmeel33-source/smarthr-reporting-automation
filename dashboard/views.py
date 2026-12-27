@@ -60,6 +60,16 @@ def chart(figure, height: int = 330) -> None:
     st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
 
 
+def labelled_bars(table: pd.DataFrame, key: str, title: str, colour: str, number: str) -> None:
+    """One horizontal bar per department with its value written at the end."""
+    figure = px.bar(table.sort_values(key), x=key, y="department", orientation="h", title=title, text_auto=number,
+                    color_discrete_sequence=[colour])
+    figure.update_traces(textposition="outside", cliponaxis=False)
+    figure.update_xaxes(range=[0, float(table[key].max() or 0) * 1.15 or 1],
+                        tickformat=".0%" if "%" in number else None)
+    chart(figure)
+
+
 def cards(values: dict, keys: list[str]) -> None:
     for column, key in zip(st.columns(len(keys)), keys):
         label, kind, definition = kpis.KPIS[key]
@@ -93,17 +103,16 @@ def _dashboard(db, result, as_of: date) -> None:
     departments = kpis.department_table(db, as_of)
     left, right = st.columns(2)
     with left:
-        chart(px.line(trend, x="month", y="headcount", markers=True, title="Headcount by month",
-                      color_discrete_sequence=[ACCENT]))
-        chart(px.bar(departments.sort_values("headcount"), x="headcount", y="department", orientation="h",
-                     title="Employees by department", color_discrete_sequence=[ACCENT]))
-    with right:
-        chart(px.bar(trend, x="month", y=["joiners", "leavers"], barmode="group", title="Joiners and leavers",
-                     color_discrete_sequence=[ACCENT, SECOND]))
-        figure = px.bar(departments.sort_values("attrition_12m"), x="attrition_12m", y="department", orientation="h",
-                        title="12-month attrition by department", color_discrete_sequence=[SECOND])
-        figure.update_xaxes(tickformat=".0%")
+        figure = px.line(trend, x="month", y="headcount", text="headcount", markers=True, title="Headcount by month (axis does not start at zero)",
+                         color_discrete_sequence=[ACCENT])
+        figure.update_traces(textposition="top center", cliponaxis=False)
         chart(figure)
+        labelled_bars(departments, "headcount", "Employees by department", ACCENT, "d")
+    with right:
+        moves = trend.rename(columns={"joiners": "Joiners", "leavers": "Leavers"})
+        chart(px.bar(moves, x="month", y=["Joiners", "Leavers"], barmode="group", title="Joiners and leavers",
+                     color_discrete_sequence=[ACCENT, SECOND]))
+        labelled_bars(departments, "attrition_12m", "12-month attrition by department", SECOND, ".1%")
 
 
 def _employees(db, result, as_of: date) -> None:
@@ -158,10 +167,7 @@ def _attendance(db, result, as_of: date) -> None:
     for column, key, title in ((left, "absence_12m", "Absence rate by department"),
                                (right, "leave_utilisation", "Leave utilisation by department")):
         with column:
-            figure = px.bar(departments.sort_values(key), x=key, y="department", orientation="h", title=title,
-                            color_discrete_sequence=[ACCENT])
-            figure.update_xaxes(tickformat=".0%")
-            chart(figure)
+            labelled_bars(departments, key, title, ACCENT, ".1%")
 
 
 def _engine(db, result, as_of: date) -> None:
