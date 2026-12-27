@@ -1,5 +1,7 @@
 # SmartHR Reporting Automation
 
+**Live demo: <https://smarthr-sharmeel.streamlit.app>**
+
 ## Project overview
 A Streamlit web app that turns a monthly HR spreadsheet into validated data, KPIs, charts and Excel and PDF reports.
 
@@ -122,7 +124,7 @@ The patterns were built into the simulation.
 - Departments with very few people can show extreme rates.
 - The rule-based notes point at things to check; they do not explain causes.
 - The real sample has no names, IDs, departments, attendance or recruitment, so those modules say so.
-- The app has not been deployed to Streamlit Community Cloud yet ([deployment steps](documentation/DEPLOY.md)).
+- The [live demo](https://smarthr-sharmeel.streamlit.app) runs on the free Streamlit Community Cloud, so it may take a moment to wake after a quiet period ([deployment notes](documentation/DEPLOY.md)).
 
 ## Project ownership
 Owner and maintainer: Mohammed Sharmeel

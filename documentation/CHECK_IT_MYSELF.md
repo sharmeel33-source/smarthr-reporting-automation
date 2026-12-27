@@ -20,4 +20,4 @@ Headcount 4,890, hires 684, deferred resignations 1,610, other exits 2,698. Atte
 4. Download each report and open it.
 
 ## Tests
-`python -m pytest -q` should report 47 passed (it needs `requirements-dev.txt` and Chromium, see the README).
+`python -m pytest -q` should report 48 passed (it needs `requirements-dev.txt` and Chromium, see the README).

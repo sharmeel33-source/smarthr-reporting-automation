@@ -1,8 +1,8 @@
 # Deploy to Streamlit Community Cloud
 
-Status: **not deployed yet.** The app has only been run and tested on a local Windows computer.
+Status: **deployed** at <https://smarthr-sharmeel.streamlit.app>. On 28 December 2026 an automated browser test ran on the live app: upload, every module, and the Excel and PDF downloads, plus the three samples' figures.
 
-## Steps
+## Steps to deploy it again
 1. Go to <https://share.streamlit.io> and sign in with GitHub.
 2. Click **Create app** (upper right), then **Yup, I have an app**.
 3. Repository `sharmeel33-source/smarthr-reporting-automation`, branch `main`, main file `app.py`.
@@ -10,7 +10,7 @@ Status: **not deployed yet.** The app has only been run and tested on a local Wi
 5. Click **Advanced settings**, set **Python version** to **3.12**, leave **Secrets** empty, click **Save**.
 6. Click **Deploy** and wait a few minutes.
 
-## Check the live app before sharing the link
+## Check the live app after a change
 1. **Try with sample data** (clean sample): headcount 426, attrition 23.8%.
 2. Choose the REAL sample: headcount 4,890, deferred resignations 1,610.
 3. Upload `data/raw/messy_sample.xlsx`: 261 problems are listed.
