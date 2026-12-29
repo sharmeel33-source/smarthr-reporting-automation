@@ -114,7 +114,7 @@ The patterns were built into the simulation.
 - [Example REAL-data summary](reports/example_workforce_summary_REAL.pdf)
 
 ## Documentation
-[Technical guide](documentation/TECHNICAL_GUIDE.md) · [Data dictionary](documentation/DATA_DICTIONARY.md) · [Decisions](documentation/DECISIONS.md) · [KPI verification](documentation/KPI_VERIFICATION.md) · [Check it myself](documentation/CHECK_IT_MYSELF.md)
+[Technical guide](documentation/TECHNICAL_GUIDE.md) · [Data dictionary](documentation/DATA_DICTIONARY.md) · [Decisions](documentation/DECISIONS.md) · [KPI verification](documentation/KPI_VERIFICATION.md)
 
 ## Limitations
 - There is no login. A public deployment is a demo, not a place for real employee records.
